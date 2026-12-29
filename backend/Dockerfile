@@ -17,6 +17,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     cmake \
     librtlsdr-dev \
+    libairspy-dev \
     libfftw3-dev \
     libfaad-dev \
     libmpg123-dev \

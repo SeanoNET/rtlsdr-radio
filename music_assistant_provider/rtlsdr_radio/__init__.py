@@ -92,6 +92,10 @@ async def get_config_entries(
 class RTLSDRRadioProvider(MusicProvider):
     """Music Provider for RTL-SDR Radio stations."""
 
+    async def get_config_entries(self) -> tuple[ConfigEntry, ...]:
+        """Return the provider's configuration entries."""
+        return await get_config_entries(self.mass, self.config.instance_id)
+
     _host: str
     _port: int
     _session: aiohttp.ClientSession | None = None
