@@ -4,11 +4,10 @@
 ARG MA_VERSION=stable
 FROM ghcr.io/music-assistant/server:${MA_VERSION}
 
-# Copy the RTL-SDR Radio provider to the actual providers location
-# MA loads providers from the venv site-packages directory
-COPY rtlsdr_radio /app/venv/lib/python3.13/site-packages/music_assistant/providers/rtlsdr_radio
-
-# Ensure proper permissions
-RUN chmod -R 755 /app/venv/lib/python3.13/site-packages/music_assistant/providers/rtlsdr_radio
+# Copy the provider into whichever Python version the base image uses
+COPY rtlsdr_radio /tmp/rtlsdr_radio
+RUN DEST="$(/app/venv/bin/python -c 'import music_assistant,os;print(os.path.dirname(music_assistant.__file__))')/providers/rtlsdr_radio" \
+    && cp -r /tmp/rtlsdr_radio "$DEST" \
+    && chmod -R 755 "$DEST"
 
 # The base image already sets the entrypoint and command
